@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LibreSpeed Test FINAL</title>
+</head>
+<body>
+  <h1>LibreSpeed Basic Test</h1>
+  <button id="start">Start Test</button>
+
+  <p>Download: <span id="dl">-</span> Mbps</p>
+  <p>Upload: <span id="ul">-</span> Mbps</p>
+
+  <!-- Load speedtest.js -->
+  <script src="librespeed/speedtest.js"></script>
+
+  <script>
+    document.getElementById('start').addEventListener('click', function() {
+      console.log("Tombol diklik");
+
+      var st = new Speedtest();
+
+      st.addTestPoint({
+        name: "Server Local",
+        server: window.location.origin + "/librespeed/backend/",
+        dlURL: "garbage.php",
+        ulURL: "empty.php",
+        pingURL: "empty.php",
+        getIpURL: "getIP.php"
+      });
+
+      st.onupdate = function(data) {
+        console.log(data);
+        document.getElementById('dl').innerText = data.dlStatus;
+        document.getElementById('ul').innerText = data.ulStatus;
+      };
+
+      st.onend = function(data) {
+        console.log('SELESAI:', data);
+      };
+
+      // WAJIB!
+      st.selectServer(function() {
+        console.log("Server selected");
+        st.start();
+      });
+    });
+  </script>
+</body>
+</html>

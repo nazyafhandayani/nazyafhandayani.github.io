@@ -1,0 +1,9 @@
+.login-page {
+    background-image: url('../img/ssk2.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    backdrop-filter: brightness(65%);
+}
+

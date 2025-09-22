@@ -1,0 +1,7 @@
+# File: /public/librespeed/backend/.htaccess
+<IfModule mod_php7.c>
+    php_flag zlib.output_compression Off
+    php_flag output_buffering Off
+</IfModule>
+
+RewriteEngine Off
