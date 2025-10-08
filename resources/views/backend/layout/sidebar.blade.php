@@ -36,6 +36,17 @@
                       </a>
                   </li>
                   @endif
+
+                  @if(Auth::user()->isAdmin())
+                  <li class="nav-item">
+                      <a href="/realtime" class="nav-link {{ Request::is('realtime') ? 'active' : '' }}">
+                          <i class="nav-icon fas fa-sync"></i>
+                          <p>
+                              Real Time
+                          </p>
+                      </a>
+                  </li>
+                  @endif
               </ul>
           </nav>
       </div>

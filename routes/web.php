@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DasborController;
 use App\Http\Controllers\BandwithController;
 use App\Http\Controllers\ApController;
+use App\Http\Controllers\RealtimeController;
 use App\Models\Bandwith;
 
 Route::get('/', function () {
@@ -36,4 +37,9 @@ Route::prefix('/ap')->group(function () {
     Route::post('/save', [ApController::class, 'save']);
     Route::post('/update', [ApController::class, 'update']);
     Route::get('/delete/{id}', [ApController::class, 'delete']);
+});
+
+//routing AP
+Route::prefix('/realtime')->group(function () {
+    Route::get('/', [RealtimeController::class, 'index']);
 });
